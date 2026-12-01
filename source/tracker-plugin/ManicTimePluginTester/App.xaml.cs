@@ -23,12 +23,13 @@ namespace ManicTimePluginTester
 
             appSettings.Defaults = appSettings.Defaults
                 .Update("paths.dataDir", Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location)));
-            ApplicationLog.SetLogger(new LoggerFactory(new[]
-            {
+            IGlobalAppSettingsSnapshot settings = appSettings.GetSnapshot();
+            ApplicationLog.SetLogger(new LoggerFactory([
                 new FileLoggerProvider(new FileLoggerWriter(
-                    appSettings.GetSnapshot().LogsDir(),
-                    "ManicTimeTest"))
-            }));
+                    settings.LogsDir(),
+                    "ManicTimeTest",
+                    settings.GetLoggingKeepDays()))
+            ]));
         }
     }
 }
